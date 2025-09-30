@@ -156,52 +156,73 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-blue-100 to-blue-200 p-4">
-      {/* Toast Notification */}
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 p-4 transition-colors duration-500">
+      {/* Toast Notification (Refined Styling) */}
       {toastMessage && (
-        <div className="fixed top-4 right-4 z-50 animate-in slide-in-from-top">
-          <Alert className={`w-96 ${toastMessage.variant === 'destructive' ? 'border-red-500 bg-red-50' : 'border-green-500 bg-green-50'}`}>
+        <div className="fixed top-4 right-4 z-50 transition-all duration-300 ease-out animate-in slide-in-from-top-full">
+          <Alert className={`w-96 shadow-lg border ${toastMessage.variant === 'destructive' 
+            ? 'border-red-400 bg-red-50 text-red-800 dark:bg-red-950 dark:border-red-600 dark:text-red-300' 
+            : 'border-green-400 bg-green-50 text-green-800 dark:bg-green-950 dark:border-green-600 dark:text-green-300'}`}>
             <AlertDescription>
-              <div className="font-semibold mb-1">{toastMessage.title}</div>
+              <div className="font-bold mb-1 flex items-center gap-2">
+                {toastMessage.variant === 'destructive' ? '❌' : '✅'}
+                {toastMessage.title}
+              </div>
               <div className="text-sm">{toastMessage.description}</div>
             </AlertDescription>
           </Alert>
         </div>
       )}
 
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Wrench className="w-8 h-8 text-blue-600 drop-shadow" />
-            <span className="text-2xl font-bold tracking-tight text-blue-600">Tools Management</span>
+      <Card className="w-full max-w-md shadow-2xl transition-all duration-500 hover:shadow-3xl bg-white dark:bg-gray-800 border-t-4 border-blue-600 dark:border-blue-500">
+        <CardHeader className="text-center pt-8">
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <Wrench className="w-10 h-10 text-blue-600 dark:text-blue-400 drop-shadow-md animate-bounce-slow" />
+            <span className="text-3xl font-extrabold tracking-tighter text-blue-800 dark:text-blue-200">
+              Tools Management
+            </span>
           </div>
-          <CardTitle className="text-blue-900">Welcome</CardTitle>
-          <CardDescription>
-            Sign in to access the inventory management system
+          <CardTitle className="text-2xl font-bold text-gray-900 dark:text-gray-100 mt-2">
+            Secure Access
+          </CardTitle>
+          <CardDescription className="text-gray-600 dark:text-gray-400">
+            Sign in or create an account to manage your inventory.
           </CardDescription>
         </CardHeader>
-        <CardContent className="shadow-xl rounded-xl">
+        <CardContent className="p-6">
           <Tabs defaultValue="signin" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="signin">Sign In</TabsTrigger>
-              <TabsTrigger value="signup">Sign Up</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-2 h-10 mb-6 bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+              <TabsTrigger 
+                value="signin" 
+                className="font-semibold data-[state=active]:bg-white data-[state=active]:shadow-md data-[state=active]:text-blue-600 dark:data-[state=active]:bg-gray-900 dark:data-[state=active]:text-blue-400 transition-all duration-300"
+              >
+                Sign In
+              </TabsTrigger>
+              <TabsTrigger 
+                value="signup" 
+                className="font-semibold data-[state=active]:bg-white data-[state=active]:shadow-md data-[state=active]:text-blue-600 dark:data-[state=active]:bg-gray-900 dark:data-[state=active]:text-blue-400 transition-all duration-300"
+              >
+                Sign Up
+              </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="signin">
-              <form onSubmit={handleSignIn} className="space-y-4">
+            {/* Sign In Tab Content */}
+            <TabsContent value="signin" className="mt-4">
+              <form onSubmit={handleSignIn} className="space-y-6">
                 <div className="space-y-2">
-                  <Label htmlFor="signin-email">Email</Label>
+                  <Label htmlFor="signin-email" className="text-gray-700 dark:text-gray-300">Email</Label>
                   <Input
                     id="signin-email"
                     type="email"
-                    placeholder="Enter your email"
+                    placeholder="name@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
+                    className="h-10 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:border-blue-500"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signin-password">Password</Label>
+                  <Label htmlFor="signin-password" className="text-gray-700 dark:text-gray-300">Password</Label>
                   <div className="relative">
                     <Input
                       id="signin-password"
@@ -210,32 +231,37 @@ const Auth = () => {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="pr-10"
+                      className="pr-10 h-10 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:border-blue-500"
                     />
                     <Button
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
+                      className="absolute right-0 top-0 h-full px-3 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
                       onClick={() => setShowPassword(!showPassword)}
                     >
                       {showPassword ? (
-                        <EyeOff className="h-4 w-4 text-muted-foreground" />
+                        <EyeOff className="h-4 w-4" />
                       ) : (
-                        <Eye className="h-4 w-4 text-muted-foreground" />
+                        <Eye className="h-4 w-4" />
                       )}
                     </Button>
                   </div>
                 </div>
-                <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white" disabled={loading}>
-                  {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Sign In
+                <Button 
+                  type="submit" 
+                  className="w-full h-10 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-semibold transition-all duration-300 ease-in-out" 
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : 'Sign In'}
                 </Button>
                 <div className="text-center">
                   <Button
                     type="button"
                     variant="link"
-                    className="text-sm text-blue-600 hover:text-blue-700"
+                    className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
                     onClick={() => setShowForgotPassword(true)}
                   >
                     Forgot password?
@@ -244,39 +270,42 @@ const Auth = () => {
               </form>
             </TabsContent>
 
-            <TabsContent value="signup">
-              <form onSubmit={handleSignUp} className="space-y-4">
+            {/* Sign Up Tab Content */}
+            <TabsContent value="signup" className="mt-4">
+              <form onSubmit={handleSignUp} className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="firstName">First Name</Label>
+                    <Label htmlFor="firstName" className="text-gray-700 dark:text-gray-300">First Name</Label>
                     <Input
                       id="firstName"
                       type="text"
-                      placeholder="Enter first name"
+                      placeholder="Jane"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
                       required
+                      className="h-10 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:border-blue-500"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="lastName">Last Name</Label>
+                    <Label htmlFor="lastName" className="text-gray-700 dark:text-gray-300">Last Name</Label>
                     <Input
                       id="lastName"
                       type="text"
-                      placeholder="Enter last name"
+                      placeholder="Doe"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
                       required
+                      className="h-10 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:border-blue-500"
                     />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="role">Role</Label>
+                  <Label htmlFor="role" className="text-gray-700 dark:text-gray-300">Role</Label>
                   <Select value={role} onValueChange={(v) => setRole(v as UserRole)}>
-                    <SelectTrigger id="role">
-                      <SelectValue placeholder="Select role" />
+                    <SelectTrigger id="role" className="h-10 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:border-blue-500">
+                      <SelectValue placeholder="Select your role" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="dark:bg-gray-700 dark:border-gray-600">
                       <SelectItem value={UserRole.ADMIN}>Administrator</SelectItem>
                       <SelectItem value={UserRole.STOREKEEPER}>Storekeeper</SelectItem>
                       <SelectItem value={UserRole.DEPARTMENT_HEAD}>Department Head</SelectItem>
@@ -284,18 +313,19 @@ const Auth = () => {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-email">Email</Label>
+                  <Label htmlFor="signup-email" className="text-gray-700 dark:text-gray-300">Email</Label>
                   <Input
                     id="signup-email"
                     type="email"
-                    placeholder="Enter your email"
+                    placeholder="name@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
+                    className="h-10 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:border-blue-500"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-password">Password</Label>
+                  <Label htmlFor="signup-password" className="text-gray-700 dark:text-gray-300">Password</Label>
                   <div className="relative">
                     <Input
                       id="signup-password"
@@ -305,25 +335,25 @@ const Auth = () => {
                       onChange={(e) => setPassword(e.target.value)}
                       required
                       minLength={8}
-                      className="pr-10"
+                      className="pr-10 h-10 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:border-blue-500"
                     />
                     <Button
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
+                      className="absolute right-0 top-0 h-full px-3 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
                       onClick={() => setShowPassword(!showPassword)}
                     >
                       {showPassword ? (
-                        <EyeOff className="h-4 w-4 text-muted-foreground" />
+                        <EyeOff className="h-4 w-4" />
                       ) : (
-                        <Eye className="h-4 w-4 text-muted-foreground" />
+                        <Eye className="h-4 w-4" />
                       )}
                     </Button>
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="confirm-password">Confirm Password</Label>
+                  <Label htmlFor="confirm-password" className="text-gray-700 dark:text-gray-300">Confirm Password</Label>
                   <div className="relative">
                     <Input
                       id="confirm-password"
@@ -333,32 +363,37 @@ const Auth = () => {
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
                       minLength={8}
-                      className="pr-10"
+                      className="pr-10 h-10 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:border-blue-500"
                     />
                     <Button
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
+                      className="absolute right-0 top-0 h-full px-3 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     >
                       {showConfirmPassword ? (
-                        <EyeOff className="h-4 w-4 text-muted-foreground" />
+                        <EyeOff className="h-4 w-4" />
                       ) : (
-                        <Eye className="h-4 w-4 text-muted-foreground" />
+                        <Eye className="h-4 w-4" />
                       )}
                     </Button>
                   </div>
                 </div>
-                <Alert className="border-green-200 bg-green-50">
-                  <CheckCircle className="h-4 w-4 text-green-600" />
-                  <AlertDescription className="text-green-700">
-                    Start as trial for 1 year - Full access to all features!
+                <Alert className="border-green-400 bg-green-50 dark:bg-green-950 dark:border-green-600 mt-4">
+                  <CheckCircle className="h-4 w-4 text-green-600 dark:text-green-300" />
+                  <AlertDescription className="text-green-700 dark:text-green-300">
+                    Your account includes full access to all features for 1 year.
                   </AlertDescription>
                 </Alert>
-                <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white" disabled={loading}>
-                  {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Create Account
+                <Button 
+                  type="submit" 
+                  className="w-full h-10 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-semibold transition-all duration-300 ease-in-out" 
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : 'Create Account'}
                 </Button>
               </form>
             </TabsContent>
@@ -366,42 +401,48 @@ const Auth = () => {
         </CardContent>
       </Card>
 
-      {/* Forgot Password Modal */}
+      {/* Forgot Password Modal (Refined) */}
       <Dialog open={showForgotPassword} onOpenChange={setShowForgotPassword}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md dark:bg-gray-800 dark:border-gray-700">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Mail className="w-5 h-5" />
+            <DialogTitle className="flex items-center gap-2 text-gray-900 dark:text-gray-100">
+              <Mail className="w-5 h-5 text-blue-600" />
               Reset Password
             </DialogTitle>
-            <DialogDescription>
-              Enter your email address and we'll send you a link to reset your password.
+            <DialogDescription className="text-gray-600 dark:text-gray-400">
+              Enter your email address to receive a link to securely reset your password.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleForgotPassword} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="forgot-email">Email</Label>
+              <Label htmlFor="forgot-email" className="text-gray-700 dark:text-gray-300">Email</Label>
               <Input
                 id="forgot-email"
                 type="email"
-                placeholder="Enter your email"
+                placeholder="name@company.com"
                 value={forgotPasswordEmail}
                 onChange={(e) => setForgotPasswordEmail(e.target.value)}
                 required
+                className="h-10 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:border-blue-500"
               />
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-2 pt-2">
               <Button
                 type="button"
                 variant="outline"
-                className="flex-1"
+                className="flex-1 h-10 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
                 onClick={() => setShowForgotPassword(false)}
               >
                 Cancel
               </Button>
-              <Button type="submit" className="flex-1 bg-blue-600 hover:bg-blue-700 text-white" disabled={forgotPasswordLoading}>
-                {forgotPasswordLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Send Link
+              <Button 
+                type="submit" 
+                className="flex-1 h-10 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-semibold transition-all duration-300" 
+                disabled={forgotPasswordLoading}
+              >
+                {forgotPasswordLoading ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : 'Send Link'}
               </Button>
             </div>
           </form>
@@ -412,4 +453,3 @@ const Auth = () => {
 };
 
 export default Auth;
-
