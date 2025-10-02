@@ -21,7 +21,7 @@ const SignIn = () => {
     try {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      navigate("/");
+      navigate("/"); // redirect to dashboard/home
     } catch (error: any) {
       alert(error.message || "Sign In failed");
     } finally {
@@ -33,7 +33,6 @@ const SignIn = () => {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-muted/20 p-4">
       <Card className="w-full max-w-md backdrop-blur-xl bg-white/10 border-white/20 shadow-2xl">
         <CardHeader className="text-center">
-          {/* Stretched Logo */}
           <img
             src="/logo.jpeg"
             alt="KIRDI Logo"
@@ -62,6 +61,7 @@ const SignIn = () => {
                 required
               />
             </div>
+
             <div>
               <Label>Password</Label>
               <div className="relative">

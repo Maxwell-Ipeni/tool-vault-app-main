@@ -11,6 +11,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 // Import new separate pages
 import SignIn from "./pages/signin";
 import SignUp from "./pages/signup";
+import ForgotPassword from "./pages/ForgotPassword"; // ✅ import forgot password page
 
 const queryClient = new QueryClient();
 
@@ -24,8 +25,9 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
-            <Route path="/signin" element={<SignIn />} />
-            <Route path="/signup" element={<SignUp />} />
+            <Route path="/signin" element={<SignIn />} /> {/* ✅ added route */}
+            <Route path="/signup" element={<SignUp />} /> {/* ✅ added route */}
+            <Route path="/forgot-password" element={<ForgotPassword />} /> {/* ✅ added route */}
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
