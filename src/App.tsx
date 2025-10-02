@@ -24,6 +24,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/dashboard" element={<Index />} /> {/* ✅ added dashboard alias */}
             <Route path="/auth" element={<Auth />} />
             <Route path="/signin" element={<SignIn />} /> {/* ✅ added route */}
             <Route path="/signup" element={<SignUp />} /> {/* ✅ added route */}

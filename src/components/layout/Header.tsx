@@ -1,4 +1,3 @@
-import kirdiLogo from "@/assets/kirdi-logo.png";
 import { NotificationPanel } from "@/components/notifications/NotificationPanel";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,14 +23,16 @@ interface HeaderProps {
 export function Header({ onSearch, loans, tools, staff }: HeaderProps) {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const { user, role, signOut } = useAuth();
-  const [isDark, setIsDark] = useState<boolean>(() => document.documentElement.classList.contains('dark'));
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    document.documentElement.classList.contains("dark")
+  );
 
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
-      root.classList.add('dark');
+      root.classList.add("dark");
     } else {
-      root.classList.remove('dark');
+      root.classList.remove("dark");
     }
   }, [isDark]);
 
@@ -39,26 +40,26 @@ export function Header({ onSearch, loans, tools, staff }: HeaderProps) {
     await signOut();
   };
 
-  // Calculate notification count
   const getNotificationCount = () => {
     const now = new Date();
     let count = 0;
 
     // Overdue loans
-    count += loans.filter(loan =>
-      loan.status === LoanStatus.ACTIVE && now > loan.expectedReturnDate
+    count += loans.filter(
+      (loan) => loan.status === LoanStatus.ACTIVE && now > loan.expectedReturnDate
     ).length;
 
     // Due soon (within 24 hours)
     const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-    count += loans.filter(loan =>
-      loan.status === LoanStatus.ACTIVE &&
-      now < loan.expectedReturnDate &&
-      loan.expectedReturnDate < tomorrow
+    count += loans.filter(
+      (loan) =>
+        loan.status === LoanStatus.ACTIVE &&
+        now < loan.expectedReturnDate &&
+        loan.expectedReturnDate < tomorrow
     ).length;
 
     // Tools requiring maintenance
-    count += tools.filter(tool => tool.status === ToolStatus.MAINTENANCE).length;
+    count += tools.filter((tool) => tool.status === ToolStatus.MAINTENANCE).length;
 
     return count;
   };
@@ -69,7 +70,9 @@ export function Header({ onSearch, loans, tools, staff }: HeaderProps) {
     <>
       <header className="sticky top-0 z-40 bg-gradient-to-r from-card to-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/70 border-b border-border px-6 py-4">
         <div className="flex items-center justify-between">
+          {/* Left Section */}
           <div className="flex items-center space-x-4">
+            {/* Dark/Light Toggle */}
             <Button
               variant="ghost"
               size="icon"
@@ -78,25 +81,26 @@ export function Header({ onSearch, loans, tools, staff }: HeaderProps) {
             >
               {isDark ? <SunMedium className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </Button>
-            <div className="flex items-center space-x-4">
+
+            {/* Clickable Logo + Department text */}
+            <div
+              className="flex flex-col items-center cursor-pointer"
+              onClick={() => (window.location.href = "/dashboard")}
+            >
               <img
-                src={kirdiLogo}
+                src="/logo.jpeg"
                 alt="KIRDI - Engineering & ICT Department"
                 className="h-12 w-auto drop-shadow-sm"
               />
-              <div>
-                <h1 className="text-xl font-bold text-foreground tracking-tight">
-                  Kenya Industrial Research and Development Institute
-                </h1>
-                <p className="text-sm text-muted-foreground">
-                  Engineering & ICT Department
-                </p>
-              </div>
+              <p className="text-sm font-bold text-center text-foreground mt-1">
+                Engineering & ICT Department
+              </p>
             </div>
           </div>
 
+          {/* Right Section */}
           <div className="flex items-center space-x-4">
-
+            {/* Notifications */}
             <Button
               variant="ghost"
               size="icon"
@@ -112,6 +116,7 @@ export function Header({ onSearch, loans, tools, staff }: HeaderProps) {
               )}
             </Button>
 
+            {/* User Menu */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -130,7 +135,7 @@ export function Header({ onSearch, loans, tools, staff }: HeaderProps) {
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => window.location.href = "/?view=settings"}>
+                <DropdownMenuItem onClick={() => (window.location.href = "/?view=settings")}>
                   <Settings className="mr-2 h-4 w-4" />
                   Settings
                 </DropdownMenuItem>
@@ -146,6 +151,7 @@ export function Header({ onSearch, loans, tools, staff }: HeaderProps) {
         </div>
       </header>
 
+      {/* Notification Panel */}
       <NotificationPanel
         loans={loans}
         tools={tools}
